@@ -1,6 +1,7 @@
 module WordlistFetcher where
 
 import Data.List (isPrefixOf, tails)
+import System.CPUTime (getCPUTime) -- for pseudo-random number creation
 
 getWordlistKey len
     | len <= 0 || len > 20 = error "Word length must be between 1 and 20"
@@ -14,7 +15,7 @@ loadFile path = do
 -- Използван модел: Google, Gemini Auto
 -- Запитване: не е приложимо, кодът е резултат от множество заявки
 -- Няма правени промени след копиране
-getWordsForLength len = do
+getWords len = do
   let key = "\"" ++ getWordlistKey len ++ "\""
   fileText <- loadFile "Wordlist.json"
   pure (wordsFromText key fileText)
@@ -31,3 +32,8 @@ wordsFromText key text =
   in words cleaned
 -- Край на кода, написан от Gemini Auto
 
+getRandomWord len = do
+  now <- getCPUTime
+  words <- getWords len
+  let seed = now
+  pure (words !! fromIntegral (seed `mod` toInteger (length words)))

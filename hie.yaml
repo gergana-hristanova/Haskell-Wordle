@@ -1,0 +1,9 @@
+cradle:
+  direct:
+    arguments:
+      - -isrc
+      - src/Main.hs
+      - src/WordleEngine.hs
+      - src/GuessEvaluator.hs
+      - src/WordlistFetcher.hs
+      - src/Colorizer.hs
