@@ -1,4 +1,4 @@
-module Main where --TODO
+module Main where
 
 import WordleEngine(playWordle)
 

@@ -1,30 +1,21 @@
 module GuessEvaluator where
 
 import Colorizer(colorizeGreen, colorizeYellow, colorizeGray)
-import Control.Monad.RWS (MonadState(state))
 
 data LetterStates = Absent | Present | Correct deriving (Eq, Enum, Show)
 
-letterAt word pos = word !! pos
+evaluateGuess guess target =
+    let incorrectTargetLetters =
+            [targetLetter | (guessLetter, targetLetter) <- zip guess target, guessLetter /= targetLetter]
+    in evaluateGuessHelper guess target incorrectTargetLetters
 
-isPresent word letter = letter `elem` word
+evaluateGuessHelper [] [] _ = ""
+evaluateGuessHelper (g:gs) (t:ts) remaining
+    | g == t = colorizeGreen g ++ evaluateGuessHelper gs ts remaining
+    | g `elem` remaining = colorizeYellow g ++ evaluateGuessHelper gs ts (delete g remaining)
+    | otherwise = colorizeGray g ++ evaluateGuessHelper gs ts remaining
 
-isCorrect word letter pos = letterAt word pos == letter
-
-getLetterState  word letter pos
-    | isCorrect word letter pos = Correct
-    | isPresent word letter     = Present
-    | otherwise                 = Absent
-
-colorizeByState letter state
-    | state == Correct = colorizeGreen [letter]
-    | state == Present = colorizeYellow [letter]
-    | state == Absent = colorizeGray [letter]
-
-evaluateGuess guess target = getGuessStatesHelper 0
-    where getGuessStatesHelper pos =
-            if pos < length target
-            then [colorizeByState (letterAt guess pos) (letterStateAt pos)]
-            ++ getGuessStatesHelper (pos + 1)
-            else []
-          letterStateAt p = getLetterState target (letterAt guess p) p
+delete _ [] = []
+delete letter (c:cs)
+    | letter == c = cs
+    | otherwise   = c : delete letter cs

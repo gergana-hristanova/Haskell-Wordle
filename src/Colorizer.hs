@@ -1,6 +1,6 @@
 module Colorizer where
 
-colorize code str = "\ESC[" ++ code ++ "m" ++ str ++ "\ESC[0m" --ANSI escape code
+colorize code letter = "\ESC[" ++ code ++ "m" ++ [letter] ++ "\ESC[0m" --ANSI escape code
 
 colorizeGray = colorize "100"
 
