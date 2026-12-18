@@ -7,3 +7,4 @@ cradle:
       - src/GuessEvaluator.hs
       - src/WordlistFetcher.hs
       - src/Colorizer.hs
+      - src/TerminalManager.hs

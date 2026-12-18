@@ -1,19 +1,18 @@
 module GuessEvaluator where
 
-import Colorizer(colorizeGreen, colorizeYellow, colorizeGray)
+import TerminalManager(colorizeGreen, colorizeYellow, colorizeGray)
 
 data LetterStates = Absent | Present | Correct deriving (Eq, Enum, Show)
 
 evaluateGuess guess target =
-    let incorrectTargetLetters =
-            [targetLetter | (guessLetter, targetLetter) <- zip guess target, guessLetter /= targetLetter]
-    in evaluateGuessHelper guess target incorrectTargetLetters
+    evaluateGuessHelper guess target incorrectTargetLetters
+    where incorrectTargetLetters = [t | (g, t) <- zip guess target, g /= t]
 
 evaluateGuessHelper [] [] _ = ""
-evaluateGuessHelper (g:gs) (t:ts) remaining
-    | g == t = colorizeGreen g ++ evaluateGuessHelper gs ts remaining
-    | g `elem` remaining = colorizeYellow g ++ evaluateGuessHelper gs ts (delete g remaining)
-    | otherwise = colorizeGray g ++ evaluateGuessHelper gs ts remaining
+evaluateGuessHelper (g:gs) (t:ts) incorrectTargetLetters
+    | g == t = colorizeGreen g ++ evaluateGuessHelper gs ts incorrectTargetLetters
+    | g `elem` incorrectTargetLetters = colorizeYellow g ++ evaluateGuessHelper gs ts (delete g incorrectTargetLetters)
+    | otherwise = colorizeGray g ++ evaluateGuessHelper gs ts incorrectTargetLetters
 
 delete _ [] = []
 delete letter (c:cs)
