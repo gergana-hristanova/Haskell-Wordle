@@ -7,7 +7,7 @@ import WordleEngine(playWordle)
 toLowerString = map toLower
 
 printMainMenu = do
-    putStrLn ("======== WELCOME TO WORDLE! ========")
+    putStrLn ("================ WELCOME TO WORDLE ================")
     putStrLn ("Type: \"wordle play\" to begin a standard game.")
     putStrLn ("      \"wordle easy\" to begin a game on easy mode.")
     putStrLn ("      \"wordle menu\" to return to main menu.")

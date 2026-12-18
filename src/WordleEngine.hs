@@ -7,7 +7,7 @@ import TerminalManager(clearLastLine, clear)
 
 toLowerString = map toLower
 
-isValidGuess guess = do
+isValidWordGuess guess = do
     words <- getWords (length guess)
     return (guess `elem` words)
 
@@ -23,14 +23,14 @@ guessLoop wordLen target = do
   if guess == "wordle quit"
     then putStr("Quitting Wordle...")
     else do
-      validGuess <- isValidGuess guess
+      validGuess <- isValidWordGuess guess
       if not validGuess
         then do
-          putStrLn ("Guess word is not found in the wordlist!")
+          putStrLn ("Word " ++ guess ++ " is not found in the wordlist!")
           guessLoop wordLen target
         else if length guess /= wordLen
           then do
-            putStrLn ("Guess word must be " ++ show wordLen ++ " letters long!")
+            putStrLn ("Word must be " ++ show wordLen ++ " letters long!")
             guessLoop wordLen target
           else if guess == target
             then putStrLn "Congratulations! You guessed the word."
